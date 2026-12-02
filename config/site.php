@@ -23,7 +23,7 @@ return [
         'book_waitlist_open' => '1',
         'notification_email' => '',
         'send_receipts' => '1',
-        'contact_email' => '',
+        'contact_email' => 'modupe.soga@gmail.com',
         'analytics_id' => '',
         'linkedin_url' => 'https://www.linkedin.com/in/modupe-olusoga-msc-sphri/',
         'instagram_url' => 'https://www.instagram.com/modupeifeoluwasimi',

@@ -27,6 +27,8 @@ class Media extends Model
 
     public const DOCUMENT_TYPES = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'zip'];
 
+    public const VIDEO_TYPES = ['mp4', 'webm'];
+
     public static function upload(UploadedFile $file, ?string $alt = null, ?string $caption = null): self
     {
         $path = $file->store('library', 'public');

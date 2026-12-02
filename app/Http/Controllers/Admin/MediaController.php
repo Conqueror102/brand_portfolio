@@ -27,8 +27,8 @@ class MediaController extends Controller
     {
         $request->validate([
             'files' => ['required', 'array', 'max:20'],
-            'files.*' => ['file', 'mimes:'.implode(',', [...Media::IMAGE_TYPES, ...Media::DOCUMENT_TYPES]), 'max:20480'],
-        ], ['files.*.mimes' => 'Upload images (JPG, PNG, WebP, GIF) or documents (PDF, Word, PowerPoint, ZIP).']);
+            'files.*' => ['file', 'mimes:'.implode(',', [...Media::IMAGE_TYPES, ...Media::DOCUMENT_TYPES, ...Media::VIDEO_TYPES]), 'max:20480'],
+        ], ['files.*.mimes' => 'Upload images (JPG, PNG, WebP, GIF), documents (PDF, Word, PowerPoint, ZIP) or short videos (MP4, WebM, up to 20 MB).']);
 
         $uploaded = collect($request->file('files'))->map(fn ($file) => Media::upload($file));
 

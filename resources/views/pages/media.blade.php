@@ -41,7 +41,9 @@
             <div class="article-grid media-grid">
                 @foreach ($appearances as $item)
                     <article class="article-card media-card" data-type="{{ $item->category }}" data-reveal>
-                        @if ($item->embedUrl())
+                        @if ($item->videoFile())
+                            <div class="media-embed media-film"><video controls playsinline preload="none" @if ($item->imageUrl()) poster="{{ $item->imageUrl() }}" @endif aria-label="{{ $item->title }}"><source src="{{ $item->videoFile() }}" type="video/{{ str_ends_with(strtolower($item->videoFile()), '.webm') ? 'webm' : 'mp4' }}"></video></div>
+                        @elseif ($item->embedUrl())
                             <div class="media-embed"><iframe src="{{ $item->embedUrl() }}" title="{{ $item->title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
                         @else
                             <span class="article-card-art" @if ($item->imageUrl()) style="background-image: url('{{ $item->imageUrl() }}')" @endif><span class="media-type-badge"><x-line-icon :name="['interview' => 'mic', 'speaking' => 'panel', 'video' => 'play', 'podcast' => 'headphones', 'publication' => 'file'][$item->category] ?? 'play'" /></span></span>
@@ -51,7 +53,7 @@
                             <span class="article-card-title">{{ $item->title }}</span>
                             @if ($item->subtitle)<span class="stat-label">{{ $item->subtitle }}</span>@endif
                             @if ($item->body)<span class="article-card-excerpt">{{ $item->body }}</span>@endif
-                            @if ($item->url && ! $item->embedUrl())<a class="link-arrow" href="{{ $item->url }}" target="_blank" rel="noopener noreferrer">Watch or read <x-line-icon name="arrow-up-right" /></a>@endif
+                            @if ($item->url && ! $item->embedUrl() && ! $item->videoFile())<a class="link-arrow" href="{{ $item->url }}" target="_blank" rel="noopener noreferrer">Watch or read <x-line-icon name="arrow-up-right" /></a>@endif
                         </span>
                     </article>
                 @endforeach

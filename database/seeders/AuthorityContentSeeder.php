@@ -34,6 +34,7 @@ class AuthorityContentSeeder extends Seeder
         $this->clientFeedbackNov20();
         $this->refinementBriefNov25();
         $this->briefArticleDrafts();
+        $this->clientAnswersDec2();
         Content::where('key', 'profile.portrait_note')->where('value', 'Concept portrait')->update(['value' => '']);
         Cache::forget('contents');
     }
@@ -559,5 +560,91 @@ class AuthorityContentSeeder extends Seeder
                 }
             }
         });
+    }
+
+    /**
+     * Modupe's answers of 2 December 2026. Each step only fills a value that still holds an earlier default or placeholder,
+     * so anything already edited in the admin is left alone.
+     */
+    private function clientAnswersDec2(): void
+    {
+        // Logos and names of former employers and universities stay out of the affiliations band. Rows are hidden, not deleted.
+        Item::where('type', 'affiliations')
+            ->whereIn('title', ['Streamsowers & Köhn', 'KPMG Nigeria', 'Olajide Oyewole LLP · DLA Piper Africa', 'Harvard Business School', 'MIT Sloan', 'The George Washington University'])
+            ->update(['is_published' => false]);
+        Item::where('type', 'recognition')->where('title', 'Organizational Leadership')->where('subtitle', 'Harvard Business School Online')->update(['is_published' => false]);
+
+        // Exact roles.
+        Item::where('type', 'recognition')->where('title', 'Roundtable lead, IBA Annual Conference, Copenhagen')
+            ->update(['title' => 'Roundtable Lead, Client Retention · IBA Annual Conference 2026, Copenhagen']);
+        Item::where('type', 'engagements')->where('subtitle', 'Roundtable lead, Client Retention · IBA Annual Conference 2026, Copenhagen')
+            ->update(['subtitle' => 'Roundtable Lead, Client Retention · IBA Annual Conference 2026, Copenhagen']);
+        $mpr = Item::where('type', 'engagements')->where('title', 'like', 'MPR 5.0%')->first();
+        if ($mpr && $mpr->subtitle === 'Convener and host · ALAN Managing Partners’ Roundtable, Lagos') {
+            $mpr->update(['subtitle' => 'Convener and Host (ALAN President) · ALAN Managing Partners’ Roundtable, Lagos']);
+        }
+        if ($mpr && ! $mpr->image) {
+            $mpr->update(['image' => 'images/events/mpr-5-convener-podium.webp']);
+        }
+        Content::where('key', 'speaking.profile_facts')->where('value', 'like', '%Roundtable lead | IBA Annual Conference 2026, Copenhagen%')->get()->each(function (Content $c) {
+            $c->update(['value' => str_replace('Roundtable lead | IBA Annual Conference 2026, Copenhagen', 'Roundtable Lead, Client Retention | IBA Annual Conference 2026, Copenhagen', $c->value)]);
+        });
+
+        // Confirmed figures, in place of the hidden placeholders.
+        foreach (['Speaking engagements, panels and roundtables' => ['20+', 'Conferences, roundtables and webinars', 1], 'Professionals mentored' => ['50+', 'Mentorship and coaching, and growing', 2]] as $label => [$figure, $note, $order]) {
+            $row = Item::firstOrCreate(['type' => 'proof_stats', 'subtitle' => $label], ['title' => '0', 'body' => 'Figure to be confirmed by Modupe', 'is_published' => false]);
+            if (in_array($row->title, ['0', ''], true)) {
+                $row->update(['title' => $figure, 'body' => $note, 'sort_order' => $order, 'is_published' => true]);
+            }
+        }
+        Item::where('type', 'proof_stats')->where('title', '100+')->where('subtitle', 'like', 'Children reached%')->where('sort_order', '<', 3)->update(['sort_order' => 3]);
+
+        // The band now shows only the bodies she leads and serves in, so the label no longer speaks of a whole career.
+        Content::where('key', 'home.affiliations_label')->where('value', 'Two decades across')->update(['value' => 'Leading and serving with']);
+
+        // Book: launch date and price to be confirmed.
+        Content::where('key', 'book.release')->where(fn ($q) => $q->where('value', '')->orWhereNull('value'))->update(['value' => 'To be confirmed']);
+        Content::where('key', 'book.show_release')->where('value', '0')->update(['value' => '1']);
+
+        // Her public email. Enquiries go here too while no separate notification address is set.
+        if (trim((string) Setting::get('contact_email')) === '') {
+            Setting::put(['contact_email' => 'modupe.soga@gmail.com']);
+        }
+
+        // Homepage video: her convener's remarks at MPR 5.0, replacing the "coming soon" cover.
+        if (trim((string) Content::where('key', 'home.video_url')->value('value')) === '') {
+            foreach (['video_url', 'video_poster', 'video_caption', 'video_length', 'video_title', 'video_text'] as $field) {
+                Content::updateOrCreate(['key' => "home.$field"], ['value' => config("content.fields.home.$field.default")]);
+            }
+        }
+
+        // Real event photos for the photo reel.
+        $moments = [
+            ['image' => 'images/events/mpr-5-convener-podium.webp', 'title' => 'Opening MPR 5.0 as convener and host', 'subtitle' => 'ALAN Managing Partners’ Roundtable, Lagos', 'date' => '2026-09-03',
+                'body' => 'Welcoming managing partners and business leaders to the fifth Managing Partners’ Roundtable: The Scalable Law Firm, the New Equation for Thriving.'],
+            ['image' => 'images/events/icc-nigeria-arbitration-days.webp', 'title' => '1st ICC Nigeria Arbitration Days', 'subtitle' => 'ICC Nigeria · Dispute Resolution Services, Lagos', 'date' => null,
+                'body' => 'With fellow participants at the first ICC Nigeria Arbitration Days.'],
+            ['image' => 'images/events/speaking-forum.webp', 'title' => 'Addressing the room', 'subtitle' => 'Professional forum, Nigeria', 'date' => null,
+                'body' => 'Sharing practical lessons on leadership and building institutions that last.'],
+        ];
+        foreach ($moments as $position => $row) {
+            Item::firstOrCreate(['type' => 'moments', 'image' => $row['image']], $row + ['sort_order' => $position + 1, 'is_published' => true]);
+        }
+
+        // Recordings for the Media and Speaking pages, played on the page from the site's own files.
+        $videos = [
+            ['url' => '/videos/mpr-5-convener-remarks.mp4', 'image' => 'images/events/mpr-5-convener-remarks-poster.webp', 'category' => 'speaking', 'date' => '2026-09-03',
+                'title' => 'Convener’s remarks at MPR 5.0', 'subtitle' => 'ALAN Managing Partners’ Roundtable, Lagos',
+                'body' => 'Opening the fifth Managing Partners’ Roundtable, The Scalable Law Firm: the New Equation for Thriving, as convener, host and ALAN President.'],
+            ['url' => '/videos/mpr-5-opening.mp4', 'image' => 'images/events/mpr-5-opening-poster.webp', 'category' => 'speaking', 'date' => '2026-09-03',
+                'title' => 'Welcome to MPR 5.0', 'subtitle' => 'ALAN Managing Partners’ Roundtable, Lagos',
+                'body' => 'A short clip from the welcome at the fifth Managing Partners’ Roundtable.'],
+            ['url' => '/videos/whiteboard-session.mp4', 'image' => 'images/events/whiteboard-session-poster.webp', 'category' => 'video', 'date' => null,
+                'title' => 'At the whiteboard', 'subtitle' => 'Working session',
+                'body' => 'Working through a problem with a small group, one step at a time.'],
+        ];
+        foreach ($videos as $position => $row) {
+            Item::firstOrCreate(['type' => 'media_items', 'url' => $row['url']], $row + ['sort_order' => $position, 'is_published' => true]);
+        }
     }
 }

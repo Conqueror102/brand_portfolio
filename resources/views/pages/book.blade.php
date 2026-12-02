@@ -4,7 +4,7 @@
         <div class="book-hero card card-sand {{ content_on('book.show_cover') ? '' : 'is-coverless' }}" data-reveal>
             @if (content_on('book.show_cover'))<div class="book-hero-art">@include('partials.book-cover', ['large' => true])</div>@endif
             <div class="book-hero-copy">
-                <p class="eyebrow">{{ content('navigation.book_label') }}@if (content_on('book.show_release') && content('book.release')) · {{ content('book.release') }}@endif</p>
+                <p class="eyebrow">{{ content('navigation.book_label') }}@if (content_on('book.show_release') && preg_match('/\d/', content('book.release'))) · {{ content('book.release') }}@endif</p>
                 <h1 class="display h-xl">{{ content('book.title') }}</h1>
                 @if (content('book.statement'))<p class="book-statement">{{ content_html('book.statement') }}</p>@endif
                 <p class="lede">{{ content('book.synopsis') }}</p>

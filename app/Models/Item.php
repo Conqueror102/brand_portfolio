@@ -83,6 +83,17 @@ class Item extends Model
         return $this->image ? (string) Media::where('path', $this->image)->value('alt') : '';
     }
 
+    /** A video file hosted on the site (or a direct MP4/WebM link), played with the browser's own player. */
+    public function videoFile(): ?string
+    {
+        $url = trim((string) $this->url);
+        if ($url === '' || ! preg_match('~\.(mp4|webm)(\?.*)?$~i', $url)) {
+            return null;
+        }
+
+        return str_starts_with($url, '/') ? url($url) : $url;
+    }
+
     /** Only embed players from known hosts. */
     public function embedUrl(): ?string
     {

@@ -231,22 +231,18 @@ return [
         'fields' => ['title' => 'Figure', 'subtitle' => 'What it measures', 'body' => 'Where it comes from (small print)'],
         'seed' => [
             ['title' => '20+', 'subtitle' => 'Years building organisations across banking, the Big Four and law', 'body' => 'Career since 2006'],
+            ['title' => '20+', 'subtitle' => 'Speaking engagements, panels and roundtables', 'body' => 'Conferences, roundtables and webinars'],
+            ['title' => '50+', 'subtitle' => 'Professionals mentored', 'body' => 'Mentorship and coaching, and growing'],
             ['title' => '100+', 'subtitle' => 'Children reached, 27 with direct medical support', 'body' => 'Project CHAM'],
         ],
     ],
     'affiliations' => [
         'label' => 'Affiliations band', 'group' => 'Homepage', 'icon' => 'columns',
-        'help' => 'Organisations shown in the scrolling band under the hero. Add a logo (transparent PNG or SVG) to replace the typeset name.',
+        'help' => 'Organisations shown in the scrolling band under the hero. Only add organisations whose logo she is authorised to use (currently ALAN and IBA); former employers and universities are left out at her request.',
         'fields' => ['title' => 'Organisation', 'subtitle' => 'Her relationship (shown on hover)', 'image' => 'Logo (optional)', 'url' => 'Link (optional)'],
         'seed' => [
-            ['title' => 'Streamsowers & Köhn', 'subtitle' => 'Chief Operating Officer'],
-            ['title' => 'Association of Law Firm Administrators Nigeria', 'subtitle' => 'President, 2026–2029'],
-            ['title' => 'International Bar Association', 'subtitle' => 'Law Firm Management Committee'],
-            ['title' => 'KPMG Nigeria', 'subtitle' => 'HR Business Partner, Audit'],
-            ['title' => 'Olajide Oyewole LLP · DLA Piper Africa', 'subtitle' => 'Practice Manager'],
-            ['title' => 'Harvard Business School', 'subtitle' => 'Strategy Execution · Organizational Leadership'],
-            ['title' => 'MIT Sloan', 'subtitle' => 'Applied Business Analytics'],
-            ['title' => 'The George Washington University', 'subtitle' => 'Strategic Management Performance System'],
+            ['title' => 'Association of Law Firm Administrators Nigeria', 'subtitle' => 'President, 2026–2029', 'image' => 'images/logos/alan.png'],
+            ['title' => 'International Bar Association', 'subtitle' => 'Law Firm Management Committee', 'image' => 'images/logos/iba.svg'],
         ],
     ],
     'career' => [
@@ -294,9 +290,8 @@ return [
         'fields' => ['category' => 'Year', 'title' => 'Recognition', 'subtitle' => 'Awarding or appointing body', 'body' => 'The story in a line or two', 'image' => 'Logo of the awarding body (optional)', 'icon' => 'Icon (used when there is no logo)'],
         'seed' => [
             ['category' => '2026', 'title' => 'Elected President, 2026–2029 term', 'subtitle' => 'Association of Law Firm Administrators Nigeria', 'icon' => 'star'],
-            ['category' => '2026', 'title' => 'Roundtable lead, IBA Annual Conference, Copenhagen', 'subtitle' => 'International Bar Association', 'icon' => 'mic'],
+            ['category' => '2026', 'title' => 'Roundtable Lead, Client Retention · IBA Annual Conference 2026, Copenhagen', 'subtitle' => 'International Bar Association', 'icon' => 'mic'],
             ['category' => 'Now', 'title' => 'African Regional Forum Liaison Officer', 'subtitle' => 'IBA Law Firm Management Committee', 'icon' => 'globe'],
-            ['category' => '2024', 'title' => 'Organizational Leadership', 'subtitle' => 'Harvard Business School Online', 'icon' => 'book'],
             ['category' => 'Year', 'title' => 'Award or honour to be added', 'subtitle' => 'Awarding body · edit under Lists → Recognition', 'icon' => 'scale'],
         ],
     ],

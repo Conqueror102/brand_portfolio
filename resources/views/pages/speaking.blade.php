@@ -169,10 +169,17 @@
             </header>
             <div class="recordings">
                 @foreach ($recordings as $rec)
+                    @if ($rec->videoFile())
+                        <figure class="recording recording-film" data-reveal>
+                            <video controls playsinline preload="none" @if ($rec->imageUrl()) poster="{{ $rec->imageUrl() }}" @endif aria-label="{{ $rec->title }}"><source src="{{ $rec->videoFile() }}" type="video/{{ str_ends_with(strtolower($rec->videoFile()), '.webm') ? 'webm' : 'mp4' }}"></video>
+                            <figcaption class="recording-copy"><strong>{{ $rec->title }}</strong><small>{{ collect([$rec->subtitle, $rec->date?->format('Y')])->filter()->join(' · ') }}</small></figcaption>
+                        </figure>
+                    @else
                     <a class="recording" href="{{ $rec->url }}" target="_blank" rel="noopener noreferrer" data-reveal>
                         <span class="recording-thumb" @if ($rec->imageUrl()) style="background-image: url('{{ $rec->imageUrl() }}')" @endif><x-line-icon name="play" /></span>
                         <span class="recording-copy"><strong>{{ $rec->title }}</strong><small>{{ collect([$rec->subtitle, $rec->date?->format('Y')])->filter()->join(' · ') }}</small></span>
                     </a>
+                    @endif
                 @endforeach
             </div>
         </section>
