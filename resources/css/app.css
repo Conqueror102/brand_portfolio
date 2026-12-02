@@ -242,3 +242,17 @@ dialog { padding: 20px; }
 .hero-figure > img { position: static; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; }
 }
 }
+
+/* Header in the brand colours (Dec 2026): navy bar, silver links and divider, orange button. */
+.editorial-header, .page-header { background: #102440; color: #FFFFFF; }
+.editorial-shell > .editorial-header { border-bottom: 1px solid #C3CAD233; }
+.page-header { border-bottom: 1px solid #C3CAD233; backdrop-filter: none; }
+.editorial-header .brand-name { color: #FFFFFF; }
+.editorial-header .mo-mark { box-shadow: 0 0 0 1px #C3CAD259, 0 8px 18px -10px #00000099; }
+.editorial-header .editorial-nav a { color: #C3CAD2; transition: color .2s ease; }
+.editorial-header .editorial-nav a:hover, .editorial-header .editorial-nav a[aria-current='page'] { color: #FFFFFF; }
+.editorial-header .editorial-nav a::after { background: #E8742A; height: 2px; }
+.editorial-header .mobile-nav summary .icon { filter: brightness(0) invert(1); }
+.editorial-header .mobile-nav nav { background: #102440; border-color: #C3CAD233; box-shadow: 0 18px 40px -12px #0B1A30AA; }
+.editorial-header .mobile-nav nav a { color: #C3CAD2; }
+.editorial-header .mobile-nav nav a[aria-current='page'], .editorial-header .mobile-nav nav a:hover { background: #FFFFFF14; color: #FFFFFF; }
